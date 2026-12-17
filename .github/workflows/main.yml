@@ -38,7 +38,7 @@ jobs:
           fi
           mkdir -p app
           rm -f app/google-services.json
-          printf '{"project_info":{"project_number":"000000000000","project_id":"placeholder-project","storage_bucket":"placeholder-project.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.aistudio.jager2027.homep"}},"api_key":[{"current_key":"AIzaSyPlaceholderKeyForBuildOnly12345"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}\n' > app/google-services.json
+          python3 -c 'import json; pkg = "com.aistudio.jager2027.homep"; data = {"project_info": {"project_number": "000000000000", "project_id": "placeholder-project", "storage_bucket": "placeholder-project.appspot.com"}, "client": [{"client_info": {"mobilesdk_app_id": "1:000000000000:android:0000000000000000", "android_client_info": {"package_name": pkg}}, "api_key": [{"current_key": "AIzaSyPlaceholderKeyForBuildOnly12345"}], "services": {"appinvite_service": {"other_platform_oauth_client": []}}}], "configuration_version": "1"}; open("app/google-services.json", "w").write(json.dumps(data)); print("GENERATED PKG:", pkg)'
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
