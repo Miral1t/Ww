@@ -37,9 +37,8 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
           mkdir -p app
-          if [ ! -f "app/google-services.json" ]; then
-            printf '{"project_info":{"project_number":"000000000000","project_id":"placeholder-project","storage_bucket":"placeholder-project.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.example.jagerwidget"}},"api_key":[{"current_key":"AIzaSyPlaceholderKeyForBuildOnly12345"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}\n' > app/google-services.json
-          fi
+          rm -f app/google-services.json
+          printf '{"project_info":{"project_number":"000000000000","project_id":"placeholder-project","storage_bucket":"placeholder-project.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.aistudio.jager2027.homep"}},"api_key":[{"current_key":"AIzaSyPlaceholderKeyForBuildOnly12345"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}\n' > app/google-services.json
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
