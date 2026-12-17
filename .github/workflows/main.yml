@@ -1,4 +1,4 @@
-name: Збірка АПК для Android
+name: Build Android APK
 
 on:
   push:
@@ -28,6 +28,48 @@ jobs:
           fi
           chmod +x gradlew
 
+      - name: Generate debug.keystore and placeholder google-services.json
+        run: |
+          if [ ! -f "debug.keystore" ]; then
+            keytool -genkeypair -v -keystore debug.keystore \
+              -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          if [ ! -f "app/google-services.json" ]; then
+            mkdir -p app
+            cat <<'EOF' > app/google-services.json
+{
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "placeholder-project",
+    "storage_bucket": "placeholder-project.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+        "android_client_info": {
+          "package_name": "com.example.jagerwidget"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyPlaceholderKeyForBuildOnly12345"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+EOF
+          fi
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug
 
@@ -36,4 +78,3 @@ jobs:
         with:
           name: Jager-2027-APK
           path: "**/*.apk"
-          
