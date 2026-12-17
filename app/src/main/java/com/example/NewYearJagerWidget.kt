@@ -1,15 +1,18 @@
 package com.example
 
+import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.widget.RemoteViews
 import com.example.widget.CountdownCalculator
 import com.example.widget.WidgetSettingsRepository
+import java.util.Calendar
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -23,6 +26,17 @@ class NewYearJagerWidget : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             updateWidget(context, appWidgetManager, appWidgetId)
         }
+        scheduleNextMinuteAlarm(context)
+    }
+
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        scheduleNextMinuteAlarm(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        cancelAlarm(context)
     }
 
     override fun onAppWidgetOptionsChanged(
@@ -37,13 +51,24 @@ class NewYearJagerWidget : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_REFRESH_WIDGET) {
-            updateAllWidgets(context)
+        when (intent.action) {
+            ACTION_REFRESH_WIDGET,
+            ACTION_TICK_WIDGET,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_BOOT_COMPLETED -> {
+                updateAllWidgets(context)
+                if (activeWidgetIds(context).isNotEmpty()) {
+                    scheduleNextMinuteAlarm(context)
+                }
+            }
         }
     }
 
     companion object {
         const val ACTION_REFRESH_WIDGET = "com.example.ACTION_REFRESH_JAGER_WIDGET"
+        const val ACTION_TICK_WIDGET = "com.example.ACTION_TICK_JAGER_WIDGET"
+        private const val ALARM_REQUEST_CODE = 202701
 
         fun activeWidgetIds(context: Context): IntArray {
             val manager = AppWidgetManager.getInstance(context)
@@ -57,6 +82,59 @@ class NewYearJagerWidget : AppWidgetProvider() {
             for (id in ids) {
                 updateWidget(context, manager, id)
             }
+        }
+
+        fun scheduleNextMinuteAlarm(context: Context) {
+            val appContext = context.applicationContext
+            val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+
+            val triggerAtMillis = Calendar.getInstance().apply {
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+                add(Calendar.MINUTE, 1)
+            }.timeInMillis
+
+            val pendingIntent = tickPendingIntent(appContext)
+
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && alarmManager.canScheduleExactAlarms()) {
+                    alarmManager.setExactAndAllowWhileIdle(
+                        AlarmManager.RTC,
+                        triggerAtMillis,
+                        pendingIntent,
+                    )
+                } else {
+                    alarmManager.setAndAllowWhileIdle(
+                        AlarmManager.RTC,
+                        triggerAtMillis,
+                        pendingIntent,
+                    )
+                }
+            } catch (_: SecurityException) {
+                alarmManager.setAndAllowWhileIdle(
+                    AlarmManager.RTC,
+                    triggerAtMillis,
+                    pendingIntent,
+                )
+            }
+        }
+
+        fun cancelAlarm(context: Context) {
+            val appContext = context.applicationContext
+            val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+            alarmManager.cancel(tickPendingIntent(appContext))
+        }
+
+        private fun tickPendingIntent(context: Context): PendingIntent {
+            val intent = Intent(context, NewYearJagerWidget::class.java).apply {
+                action = ACTION_TICK_WIDGET
+            }
+            return PendingIntent.getBroadcast(
+                context,
+                ALARM_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
         }
 
         fun updateWidget(
