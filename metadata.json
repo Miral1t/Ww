@@ -1,0 +1,6 @@
+{
+  "name": "Jager 2027",
+  "description": "Новорічний віджет зворотного відліку 2027 з живим бігуном, трекером прогресу та миттєвим додаванням на домашній екран.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

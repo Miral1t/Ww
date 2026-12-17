@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Jager 2027</string>
+    <string name="widget_description">Новорічний віджет зворотного відліку з бігуном до мети 2027</string>
+    <string name="widget_preview_label">Прев\u2019ю віджета на екрані</string>
+    <string name="pin_widget_button">Додати віджет на екран</string>
+    <string name="refresh_widget_button">Оновити віджети</string>
+    <string name="active_widgets_count">Активних віджетів: %1$d</string>
+    <string name="pin_widget_requested">Запит на додавання віджета надіслано</string>
+    <string name="pin_widget_manual_hint">Якщо вікно не з\u2019явилося: затисніть робочий стіл, оберіть «Віджети» та перетягніть «Jager 2027».</string>
+    <string name="widgets_updated_snackbar">Віджети на домашньому екрані оновлено</string>
+    <string name="section_countdown_title">Живий відлік (Київ)</string>
+    <string name="section_settings_title">Налаштування треку та фінішу</string>
+    <string name="section_milestones_title">Етапи шляху</string>
+    <string name="target_preset_party">31 груд • 20:00 (Святкування)</string>
+    <string name="target_preset_midnight">1 січ • 00:00 (Північ 2027)</string>
+    <string name="target_label_party">31 груд • 20:00</string>
+    <string name="target_label_midnight">1 січ • 00:00</string>
+    <string name="widget_title_new_year">🎄 Новий рік 2027</string>
+    <string name="widget_progress_format">Прогрес: %1$d%%</string>
+    <string name="widget_timer_format">%1$dд %2$dг %3$dхв</string>
+    <string name="widget_done_timer">Святкуємо! 🎉</string>
+    <string name="cd_refresh_widget">Оновити дані віджета</string>
+    <string name="cd_target_icon">Іконка новорічної мети</string>
+    <string name="cd_pin_widget">Додати віджет на головний екран</string>
+    <string name="hero_subtitle">Таймер до новорічного старту • Europe/Kyiv</string>
+    <string name="label_days">днів</string>
+    <string name="label_hours">год</string>
+    <string name="label_minutes">хв</string>
+    <string name="label_seconds">сек</string>
+    <string name="style_label">Стиль бігуна</string>
+    <string name="target_time_label">Час фінішу</string>
+    <string name="how_to_add_title">Як додати вручну</string>
+</resources>
